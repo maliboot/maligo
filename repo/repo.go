@@ -46,6 +46,12 @@ func (r *AbstractRepository[T]) base(ctx context.Context) *model.Builder[T] {
 	return model.Query[T]().WhereNull("deleted_at")
 }
 
+// pk 返回泛型 DO 的主键列名，供排序/更新/删除按主键定位时使用，
+// 避免硬编码 "id"。
+func (r *AbstractRepository[T]) pk() string {
+	return (*new(T)).PrimaryKey()
+}
+
 // Find 按主键查找单条记录；未命中返回 *db.NotFoundError。
 func (r *AbstractRepository[T]) Find(ctx context.Context, id int64) (*T, error) {
 	m, err := r.base(ctx).Find(ctx, id)
@@ -66,7 +72,7 @@ func (r *AbstractRepository[T]) First(ctx context.Context, where [][]string) (*T
 
 // Last 按条件取最后一条（主键倒序）记录；未命中返回 *db.NotFoundError。
 func (r *AbstractRepository[T]) Last(ctx context.Context, where [][]string) (*T, error) {
-	m, err := r.apply(r.base(ctx), where).OrderByDesc("id").First(ctx)
+	m, err := r.apply(r.base(ctx), where).OrderByDesc(r.pk()).First(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -88,7 +94,7 @@ func (r *AbstractRepository[T]) Paginate(ctx context.Context, page pagination.Pa
 	if orderByRaw != "" {
 		b = b.OrderByRaw(orderByRaw)
 	} else {
-		b = b.OrderByDesc("id")
+		b = b.OrderByDesc(r.pk())
 	}
 	return b.Paginate(ctx, page)
 }
@@ -100,7 +106,7 @@ func (r *AbstractRepository[T]) Create(ctx context.Context, m *T) error {
 
 // Update 按主键更新指定列；自动维护 updated_at。
 func (r *AbstractRepository[T]) Update(ctx context.Context, id int64, values db.Values) error {
-	_, err := r.base(ctx).WhereEq("id", id).Update(ctx, values)
+	_, err := r.base(ctx).WhereEq(r.pk(), id).Update(ctx, values)
 	return err
 }
 
@@ -110,7 +116,7 @@ func (r *AbstractRepository[T]) Delete(ctx context.Context, ids ...int64) (int64
 	if len(ids) == 0 {
 		return 0, nil
 	}
-	return r.base(ctx).WhereIn("id", ids).Update(ctx, db.Values{"deleted_at": time.Now()})
+	return r.base(ctx).WhereIn(r.pk(), ids).Update(ctx, db.Values{"deleted_at": time.Now()})
 }
 
 // WithTransaction 在事务中执行 fn；fn 返回错误即整体回滚。
@@ -120,16 +126,15 @@ func (r *AbstractRepository[T]) WithTransaction(ctx context.Context, fn func(ctx
 }
 
 // apply 把 [][]string 条件翻译到 Laravel Go 查询构建器。
-// 条件项形如 [列]（= 值）、[列, 值]（= 值）、[列, 操作符, 值]。
+// 条件项至少两元素：[列, 值]（= 值）或 [列, 操作符, 值]；空项或单元素项
+// 不足以构成条件，直接跳过。
 // 操作符支持：=、!=、>、>=、<、<=、IN、NOT IN、RAW、LIKE 等；IN 的值
 // 为逗号分隔字符串。
 func (r *AbstractRepository[T]) apply(b *model.Builder[T], where [][]string) *model.Builder[T] {
 	for _, v := range where {
 		switch len(v) {
-		case 0:
+		case 0, 1:
 			continue
-		case 1:
-			b = b.WhereEq(v[0], nil)
 		case 2:
 			b = b.WhereEq(v[0], v[1])
 		default:
