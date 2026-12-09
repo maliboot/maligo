@@ -1,5 +1,5 @@
 // Package mask 数据脱敏/加签工具：RSA 加签验签与 3DES ECB 加解密。
-// 从 mago 的 mask/ 移植，无 Laravel Go 原生替代，仅依赖标准库 crypto。
+// 数据脱敏/加签实现，无 Laravel Go 原生替代，仅依赖标准库 crypto。
 package mask
 
 import (

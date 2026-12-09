@@ -21,7 +21,7 @@ func (f *File) getPkgName() string {
 }
 
 // parser 扫描文件里的类型与函数节点。用标准库 go/ast 做前序遍历，语义对齐
-// easycli 基于 x/tools inspector 的实现：先访问 GenDecl 再访问其 TypeSpec 子节点。
+// go/ast inspector 实现：先访问 GenDecl 再访问其 TypeSpec 子节点。
 func (f *File) parser() ([]*Node, error) {
 	pkgName := f.getPkgName()
 	pkgFQN := f.mod.GetPkgFQN(f.path)

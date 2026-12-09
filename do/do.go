@@ -8,7 +8,7 @@ package do
 import "time"
 
 // DataObject 数据对象基类：id / created_at / updated_at / deleted_at。
-// 对应 mago 的 AbstractDataObject（改用 Laravel Go model 约定：ID 为 int64，
+// AbstractDataObject（改用 Laravel Go model 约定：ID 为 int64，
 // 时间戳为 time.Time，软删字段为 *time.Time）。
 type DataObject struct {
 	ID        int64      `json:"id" db:"id"`

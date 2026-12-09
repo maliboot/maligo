@@ -1,6 +1,6 @@
-// Package monitor 提供 OS 运行时监控，从 mago 的 autoloadx/osruntime.go 移植。
+// Package monitor 提供 OS 运行时监控，提供 OS 运行时监控。
 //
-// 去掉对 mago config/copool/helper/gocron/hlog 的依赖：进程内存使用标准库
+// 仅依赖标准库：进程内存使用标准库
 // runtime/metrics 读取，系统可用内存使用 gopsutil，日志使用 log/slog，
 // 调度改为自带的 ticker 循环（替代 gocron）。
 package monitor

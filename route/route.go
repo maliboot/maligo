@@ -1,5 +1,5 @@
 // Package route 提供 maligo 的注解路由生成器（maligo:route:generate 命令），
-// 从 easycli 移植：复用 mbast 扫描器解析 #[Controller]/#[RequestMapping] 注解，
+// 复用 mbast 扫描器解析 #[Controller]/#[RequestMapping] 注解，
 // 模板输出改为生成 Laravel Go 的 routing.Router 注册（route.Get/route.Post），
 // 并支持 auth/middlewares 参数挂中间件。
 package route

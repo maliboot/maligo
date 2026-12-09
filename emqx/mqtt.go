@@ -1,4 +1,4 @@
-// Package emqx MQTT 客户端封装，从 mago 的 emqx/ 移植（底层 paho.mqtt.golang，
+// Package emqx MQTT 客户端封装，MQTT 客户端封装（底层 paho.mqtt.golang，
 // 无 Laravel Go 原生替代）。日志从 hertz hlog 改为标准库 log/slog。
 package emqx
 

@@ -1,4 +1,4 @@
-// Package repo 定义 maligo 的仓储抽象：把 mago 的 AbstractRepository /
+// Package repo 定义 maligo 的仓储抽象：把 AbstractRepository /
 // CmdRepository / QryRepository 合并为单一仓储，直接操作 DO（去掉 Entity）。
 //
 // 底层使用 Laravel Go 的 model.Query 构建查询、db.Transaction 管理事务，
@@ -119,7 +119,7 @@ func (r *AbstractRepository[T]) WithTransaction(ctx context.Context, fn func(ctx
 	return db.Transaction(ctx, fn)
 }
 
-// apply 把 mago 风格的 [][]string 条件翻译到 Laravel Go 查询构建器。
+// apply 把 [][]string 条件翻译到 Laravel Go 查询构建器。
 // 条件项形如 [列]（= 值）、[列, 值]（= 值）、[列, 操作符, 值]。
 // 操作符支持：=、!=、>、>=、<、<=、IN、NOT IN、RAW、LIKE 等；IN 的值
 // 为逗号分隔字符串。
@@ -153,7 +153,7 @@ func (r *AbstractRepository[T]) apply(b *model.Builder[T], where [][]string) *mo
 	return b
 }
 
-// splitList 把逗号分隔的字符串切成 []string（对齐 mago 的 IN 条件写法）。
+// splitList 把逗号分隔的字符串切成 []string（IN 条件写法）。
 func splitList(v any) []string {
 	s, ok := v.(string)
 	if !ok {

@@ -1,6 +1,6 @@
 # maligo
 
-maligo 是把 mago/EasyGo 的公共抽象**模块化**、底层换成 **Laravel Go**（`go.laravel.com`）的框架库。
+maligo 是把 基础抽象**模块化**、底层换成 **Laravel Go**（`go.laravel.com`）的框架库。
 
 - module 固定 `github.com/maliboot/maligo`，Go 1.27，底层 `go.laravel.com v0.3.0`。
 - 配套参考实现：`maligo-skeleton`（user 示例，第一个消费者）。
@@ -29,7 +29,7 @@ replace github.com/maliboot/maligo => ../maligo // 本地开发
 
 ## 模块总览
 
-| 模块 | 作用 | 底层 Laravel Go 能力 | 对齐的 mago 抽象 |
+| 模块 | 作用 | 底层 Laravel Go 能力 | 基础抽象 |
 |---|---|---|---|
 | `error` | `AppError` + 5 位错误码 + 码↔msg 注册 | — | `error.go` + `errorcode.go` |
 | `response` | 响应信封 `Resp{Code,Msg,Data}` + `Ok`/`Fail` | `web.JSON`（net/http） | `response.go` |
@@ -38,7 +38,7 @@ replace github.com/maliboot/maligo => ../maligo // 本地开发
 | `resp` | 出参基类（标记） | — | `viewobject.go`（AbstractViewObject） |
 | `do` | 数据对象基类（id/created/updated/deleted 软删） | `model` 底座 | `dataobject.go` |
 | `repo` | 合并读写仓储（CRUD/分页/事务/软删） | `model.Query` + `db.Transaction` | `repository.go`+`cmdrepository.go`+`qryrepository.go`（合并，去 Entity） |
-| `route` | `maligo:route:generate` 注解路由生成器 | `routing.Router` + `go/ast` | easycli 的 `mbast` + `wire.tmpl` |
+| `route` | `maligo:route:generate` 注解路由生成器 | `routing.Router` + `go/ast` | go/ast 注解扫描 + 模板 |
 | `monitor` | OS 运行时监控 | gopsutil + `runtime/metrics` | `autoloadx/osruntime.go` |
 | `mask` | 数据脱敏/加签（RSA + 3DES） | 标准库 crypto | `mask/` |
 | `emqx` | MQTT | paho.mqtt.golang | `emqx/` |
@@ -151,7 +151,7 @@ type UserRepo struct {
 - `Create(ctx, m)`、`Update(ctx, id, values)`、`Delete(ctx, ids...)`（软删）
 - `WithTransaction(ctx, fn)`（复用 Laravel Go `db.Transaction`，连接取自 ctx）
 
-条件 `where` 为 `[][]string`（对齐 mago 写法）：`[列]`、`[列, 值]`、`[列, 操作符, 值]`；
+条件 `where` 为 `[][]string`（对齐既有约定）：`[列]`、`[列, 值]`、`[列, 操作符, 值]`；
 操作符支持 `=`/`!=`/`>`/`>=`/`<`/`<=`/`IN`/`NOT IN`/`LIKE`/`RAW` 等（`IN` 值为逗号分隔字符串）。
 读取自动过滤软删（`deleted_at IS NULL`），删除为写 `deleted_at`。
 
@@ -208,5 +208,4 @@ func (c *UserController) Get(r *web.Request) *web.Response { return c.get(r) }
 ## 参考资料
 
 - 参考实现：`maligo-skeleton`（user 示例，含完整架构规范 README.md + llms.txt）
-- 历史来源：mago（`../easybot-cloud/mago`）、EasyGo/easycli（`../easybot-cloud/EasyWork/EasyGo`）
 - Laravel Go：https://laravel.com/go/docs

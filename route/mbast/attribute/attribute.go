@@ -1,4 +1,4 @@
-// Package attribute 定义注解对象，从 easycli 的 mbast/attribute 移植。
+// Package attribute 定义注解对象，定义注解对象。
 package attribute
 
 import "strings"

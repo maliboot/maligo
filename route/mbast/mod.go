@@ -1,4 +1,4 @@
-// Package mbast 是 maligo 的注解路由扫描器，从 easycli 的 mbast 移植：
+// Package mbast 是 maligo 的注解路由扫描器，注解路由扫描器：
 // 用 go/ast 扫描 #[Controller] / #[RequestMapping] 注释，产出可生成路由
 // 注册代码的节点树。依赖由 x/tools inspector 改为标准库 go/ast，由 samber/lo
 // 改为标准库实现。
