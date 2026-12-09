@@ -10,19 +10,16 @@ type Attribute interface {
 	InitArgs(args map[string]string) Attribute
 }
 
-// formatMiddlewaresDoc 把逗号分隔的中间件列表转成导入路径形式。
+// formatMiddlewaresDoc 把逗号分隔的中间件引用串拆成列表，保留大小写
+// （如 "user/adapter/http.Auth,user/adapter/http.Log"）。
+// 引用格式见 route.Generator.resolveMiddleware。
 func formatMiddlewaresDoc(middlewaresDoc string) []string {
-	var result = make([]string, 0)
-	for _, middleware := range strings.Split(strings.ToUpper(middlewaresDoc), ",") {
-		result = append(result, formatImport(middleware))
+	result := make([]string, 0)
+	for _, middleware := range strings.Split(middlewaresDoc, ",") {
+		middleware = strings.TrimSpace(middleware)
+		if middleware != "" {
+			result = append(result, middleware)
+		}
 	}
 	return result
-}
-
-// formatImport 把点分隔的导入串转成斜杠分隔。
-func formatImport(importStr string) string {
-	if strings.Contains(importStr, ".") {
-		return strings.ReplaceAll(importStr, ".", "/")
-	}
-	return importStr
 }
