@@ -1,6 +1,6 @@
 // Package error 定义 maligo 的统一业务错误与 5 位错误码体系。
 //
-// 对齐 OpenEBot 约定：成功 code = 0，错误码为 5 位 int（前 2 位模块 +
+// 成功 code = 0，错误码为 5 位 int（前 2 位模块 +
 // 后 3 位顺序），模块前缀 10 = common、11 = user。HTTP 状态码恒为 200，
 // 仅服务器异常（10005）返回 500。
 package error

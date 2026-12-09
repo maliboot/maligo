@@ -20,7 +20,7 @@ import (
 
 // RouteLine 一条生成的路由注册。
 type RouteLine struct {
-	Method      string // GET / POST（OpenEBot 只允许这两种）
+	Method      string // GET / POST
 	Path        string
 	Controller  string   // 控制器引用，如 "user.UserController"
 	Handler     string   // 处理方法名
@@ -78,7 +78,7 @@ func (g *Generator) Initialize() {
 
 				for _, method := range a.Methods {
 					if method != "GET" && method != "POST" {
-						// OpenEBot 约定：只有 GET 和 POST。
+						// 只有 GET 和 POST。
 						continue
 					}
 					g.Routes = append(g.Routes, RouteLine{

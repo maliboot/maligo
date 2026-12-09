@@ -1,5 +1,5 @@
 // Package pagination 定义 maligo 的分页响应体，包装 Laravel Go 的
-// pagination.Paginator，字段名对齐 OpenEBot 约定：list/total/pageIndex/pageSize。
+// pagination.Paginator，字段名：list/total/pageIndex/pageSize。
 package pagination
 
 import (
@@ -14,7 +14,7 @@ type PageResp[T any] struct {
 	PageSize  int `json:"pageSize"`
 }
 
-// NewPageResp 把 Laravel Go 的 Paginator 包装成 OpenEBot 风格的分页响应体。
+// NewPageResp 把 Laravel Go 的 Paginator 包装成分页响应体。
 func NewPageResp[T any](p *lgoPagination.Paginator[T]) *PageResp[T] {
 	return &PageResp[T]{
 		List:      p.Items(),

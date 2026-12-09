@@ -48,8 +48,7 @@ func (e *AppError) WithMsg(msg string) *AppError {
 	return &AppError{Code: e.Code, Msg: msg}
 }
 
-// StatusCode 返回该错误应使用的 HTTP 状态码。遵循 OpenEBot 约定：
-// HTTP 恒为 200，仅服务器异常（CodeServerError）返回 500。实现该方法后，
+// StatusCode 返回该错误应使用的 HTTP 状态码。// HTTP 恒为 200，仅服务器异常（CodeServerError）返回 500。实现该方法后，
 // AppError 可直接交给 web.Fail 渲染。
 func (e *AppError) StatusCode() int {
 	if e.Code == CodeServerError {
