@@ -33,7 +33,7 @@ replace github.com/maliboot/maligo => ../maligo // 本地开发
 |---|---|---|---|
 | `error` | `AppError` + 5 位错误码 + 码↔msg 注册 | — | `error.go` + `errorcode.go` |
 | `response` | 响应信封 `Resp{Code,Msg,Data}` + `Ok`/`Fail` | `web.JSON`（net/http） | `response.go` |
-| `pagination` | 分页响应 `PageResp[T]`（list/total/pageIndex/pageSize） | `pagination.Paginator` | `pagination.go` + `pagevo.go` |
+| `pagination` | 分页响应 `PageResp[T]`（pageIndex/pageSize/totalCount/totalPage/items） | `pagination.Paginator` | `pagination.go` + `pagevo.go` |
 | `req` | 入参基类（可选 UserId/RequestId） | — | `dto.go`（AbstractDTO） |
 | `resp` | 出参基类（标记） | — | `viewobject.go`（AbstractViewObject） |
 | `do` | 数据对象基类（id/created/updated/deleted 软删） | `model` 底座 | `dataobject.go` |
@@ -95,10 +95,11 @@ response.JSONError(err)    // 直接转 *web.Response（10005 → HTTP 500）
 import "github.com/maliboot/maligo/pagination"
 
 type PageResp[T any] struct {
-    List      []T `json:"list"`
-    Total     int `json:"total"`
-    PageIndex int `json:"pageIndex"`
-    PageSize  int `json:"pageSize"`
+    PageIndex  int   `json:"pageIndex"`
+    PageSize   int   `json:"pageSize"`
+    TotalCount int   `json:"totalCount"`
+    TotalPage  int   `json:"totalPage"`
+    Items      []T   `json:"items"`
 }
 
 pagination.NewPageResp(p) // 把 Laravel Go 的 *pagination.Paginator[T] 包装成 PageResp
