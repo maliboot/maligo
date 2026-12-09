@@ -5,8 +5,10 @@ import (
 	"strings"
 )
 
-// RequestMapping 注解：标记动作方法与 HTTP 方法。
-// 形如 #[RequestMapping("create", "post")] 或 #[RequestMapping(path:"create", methods:"post")]。
+// RequestMapping 注解：标记动作方法与 HTTP 方法，可带 auth 与 middlewares。
+// 形如 #[RequestMapping("create", "post")] 或
+// #[RequestMapping(path:"create", methods:"post",
+// auth:"user/adapter/http.Auth", middlewares:"user/adapter/http.Log")]。
 type RequestMapping struct {
 	Path        string
 	Methods     []string

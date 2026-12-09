@@ -25,6 +25,12 @@ func NewFiles(modIns Mod) (Files, error) {
 			return nil
 		}
 
+		// 跳过生成文件，避免把生成文件自身（含注解字面量的注释）再次当注解源
+		// 扫描，造成 routes 包自引用（import cycle）。
+		if isGeneratedFile(info.Name()) {
+			return nil
+		}
+
 		fSet := token.NewFileSet()
 		fAst, err := parser.ParseFile(fSet, path, nil, parser.ParseComments)
 		if err != nil {
@@ -56,4 +62,9 @@ func (fs Files) Parser() (Nodes, error) {
 		nodes = append(nodes, parserNodes...)
 	}
 	return nodes, nil
+}
+
+// isGeneratedFile 判断文件是否为生成文件（generated.go 或 *_gen.go）。
+func isGeneratedFile(name string) bool {
+	return name == "generated.go" || strings.HasSuffix(name, "_gen.go")
 }

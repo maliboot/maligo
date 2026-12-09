@@ -1,7 +1,9 @@
 package attribute
 
-// Controller 注解：标记控制器并声明路由前缀。
-// 形如 #[Controller("/api/user")]。
+// Controller 注解：标记控制器并声明路由前缀，可带 auth 与 middlewares。
+// 形如 #[Controller("/api/user")] 或
+// #[Controller(prefix: "/api/user", auth: "user/adapter/http.Auth",
+// middlewares: "user/adapter/http.Log")]。
 type Controller struct {
 	Prefix      string
 	Auth        string
